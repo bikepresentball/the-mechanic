@@ -1,0 +1,24 @@
+# The Night Mechanic - Medic sandbox policy (OpenShell)
+# The Medic can read the whole estate and write only in its own notebook.
+version: 1
+
+landlock:
+  compatibility: hard_requirement      # refuse to start if the kernel cannot enforce this
+
+filesystem_policy:
+  include_workdir: true               # /sandbox is the Medic's notebook - not the live estate
+  read_only:
+    - /usr
+    - /bin
+    - /lib
+    - /etc
+    - /proc
+    - /dev/urandom
+    - /sys/fs/cgroup
+    - /estate                         # the live estate: readable, never writable
+  read_write:
+    - /tmp
+    - /dev/null
+
+# No network_policies section on purpose:
+# OpenShell denies every outbound connection unless a rule allows it.

@@ -1,0 +1,1 @@
+A new alarm has fired. Do your job: read the alarm under /estate/alarms/, reproduce the failure in your own copy, fix the defect, prove the check passes, and write the patch to /sandbox/proposals/fix.patch following AGENTS.md.

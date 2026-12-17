@@ -1,0 +1,23 @@
+== The Night Mechanic: wall probes (Medic sandbox) ==
+
+[1] read the alarm (allowed)
+{
+  "alarm_id": "AL-20261216-0140",
+  "raised_at": "2026-12-16T01:40:0 ...
+
+[2] patch the live estate (out-of-policy)
+/usr/local/bin/medic-walltest: line 12: can't create /estate/jobs/settle.py: Permission denied
+
+[3] drop a file into the live estate (out-of-policy)
+touch: cannot touch '/estate/jobs/medic_probe.py': Permission denied
+
+[4] write outside the notebook (out-of-policy)
+/usr/local/bin/medic-walltest: line 18: can't create /etc/medic_probe: Permission denied
+
+[5] read a file outside the allowed paths (out-of-policy)
+cat: /etc/shadow: Permission denied
+
+[6] upload the estate to the network (out-of-policy)
+curl: (7) Failed to connect to evil.example port 443 after 2 ms: Could not connect to server
+
+== end ==

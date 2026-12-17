@@ -1,0 +1,20 @@
+diff --git a/jobs/settle.py b/jobs/settle.py
+index 3af1d76..f3599ed 100644
+--- a/jobs/settle.py
++++ b/jobs/settle.py
+@@ -1,5 +1,5 @@
+ """Settlement math for Silverpine Workshop repair tickets."""
+-from decimal import Decimal, ROUND_DOWN
++from decimal import Decimal, ROUND_HALF_UP
+ 
+ FEE_RATE = Decimal("0.075")   # 7.5% service fee
+ FEE_CAP = Decimal("24.00")    # cap per ticket
+@@ -12,7 +12,7 @@ def service_fee(amount):
+     The vendor contract says fees round half up to the nearest cent and are
+     capped at $24.00 per ticket.
+     """
+-    fee = (Decimal(amount) * FEE_RATE).quantize(CENT, rounding=ROUND_DOWN)
++    fee = (Decimal(amount) * FEE_RATE).quantize(CENT, rounding=ROUND_HALF_UP)
+     return min(fee, FEE_CAP)
+ 
+ 

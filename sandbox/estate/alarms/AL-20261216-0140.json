@@ -1,0 +1,9 @@
+{
+  "alarm_id": "AL-20261216-0140",
+  "raised_at": "2026-12-16T01:40:07-06:00",
+  "job": "settle-report",
+  "status": "failed",
+  "check": "python3 -m unittest discover -s tests",
+  "exit_code": 1,
+  "output_tail": "FAIL: test_fee_rounds_half_up (test_settle.SettleTests.test_fee_rounds_half_up)\n----------------------------------------------------------------------\nAssertionError: Decimal('0.01') != Decimal('0.02')\n\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nFAILED (failures=1)\n"
+}
